@@ -1,0 +1,64 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Catálogo público de solo lectura: contiene únicamente datos de presentación.
+    // Las escrituras se autorizan comprobando que el usuario sea dueño de la marca original.
+    match /publicBrands/{brandId} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && exists(/databases/$(database)/documents/brands/$(brandId))
+        && get(/databases/$(database)/documents/brands/$(brandId)).data.ownerId == request.auth.uid;
+      allow delete: if request.auth != null
+        && exists(/databases/$(database)/documents/brands/$(brandId))
+        && get(/databases/$(database)/documents/brands/$(brandId)).data.ownerId == request.auth.uid;
+    }
+
+    match /brands/{brandId} {
+      allow create: if request.auth != null
+        && request.resource.data.ownerId == request.auth.uid;
+
+      allow read, delete: if request.auth != null
+        && resource.data.ownerId == request.auth.uid;
+
+      allow update: if request.auth != null
+        && resource.data.ownerId == request.auth.uid
+        && request.resource.data.ownerId == request.auth.uid;
+      match /feedPosts/{postId} {
+        allow read, create, update, delete: if request.auth != null
+          && get(/databases/$(database)/documents/brands/$(brandId)).data.ownerId == request.auth.uid;
+      }
+      match /content/{contentId} {
+        allow read, create, update, delete: if request.auth != null
+          && get(/databases/$(database)/documents/brands/$(brandId)).data.ownerId == request.auth.uid;
+      }
+      match /finance/{entryId} {
+        allow read, create, update, delete: if request.auth != null
+          && get(/databases/$(database)/documents/brands/$(brandId)).data.ownerId == request.auth.uid;
+      }
+      match /products/{productId} {
+        allow read, create, update, delete: if request.auth != null
+          && get(/databases/$(database)/documents/brands/$(brandId)).data.ownerId == request.auth.uid;
+      }
+      match /suppliers/{supplierId} {
+        allow read, create, update, delete: if request.auth != null
+          && get(/databases/$(database)/documents/brands/$(brandId)).data.ownerId == request.auth.uid;
+      }
+      match /suppliers/{supplierId}/items/{itemId} {
+        allow read, create, update, delete: if request.auth != null
+          && get(/databases/$(database)/documents/brands/$(brandId)).data.ownerId == request.auth.uid;
+      }
+      match /missingOrders/{orderId} {
+        allow read, create, update, delete: if request.auth != null
+          && get(/databases/$(database)/documents/brands/$(brandId)).data.ownerId == request.auth.uid;
+      }
+      match /orders/{orderId} {
+        allow read, create, update, delete: if request.auth != null
+          && get(/databases/$(database)/documents/brands/$(brandId)).data.ownerId == request.auth.uid;
+      }
+      match /inventory/{itemId} {
+        allow read, create, update, delete: if request.auth != null
+          && get(/databases/$(database)/documents/brands/$(brandId)).data.ownerId == request.auth.uid;
+      }
+    }
+  }
+}
