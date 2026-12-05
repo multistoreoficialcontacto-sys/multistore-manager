@@ -845,3 +845,75 @@ button, input, select, textarea { min-width:0; }
 @media(prefers-reduced-motion:reduce) {
   .landing-hero-copy, .landing-hero-panel, .landing-section-heading, .landing-about-copy, .landing-contact-intro, .landing-contact-form { animation: none !important; }
 }
+
+
+
+/* FINANZAS - ORGANIZACIÓN POR MES */
+
+.finance-months {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.finance-month {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.finance-month-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #e8e8e8);
+  border-radius: 14px;
+}
+
+.finance-month-header h3 {
+  margin: 0 0 5px;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.finance-month-header > div:first-child span {
+  font-size: 12px;
+  color: var(--text-muted, #888);
+}
+
+.finance-month-totals {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.finance-month-totals .positive {
+  color: #16a36a;
+}
+
+.finance-month-totals .negative {
+  color: #e05252;
+}
+
+.finance-month .finance-movements {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 600px) {
+  .finance-month-header {
+    padding: 14px;
+  }
+
+  .finance-month-header h3 {
+    font-size: 16px;
+  }
+}
+
