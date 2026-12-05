@@ -24,7 +24,6 @@ function ProductEditor({initial,suppliers,onClose,onSave,saving}) {
  const margin=Number(form.margin||0); const computedPrice=priceFromMargin(cost,margin);
  const price=Number(form.salePrice||0);
  const actualMargin=calcMargin(cost,price);
- useEffect(()=>{ if(!form.useManualCost && form.components.length>0 && Number(form.margin)>=0){ const suggested=priceFromMargin(cost,Number(form.margin||0)); if(Number(form.salePrice)!==suggested) setForm(p=>({...p,salePrice:String(suggested)})); } },[cost,form.margin,form.useManualCost]);
  const addComponent=()=>set("components",[...form.components,{supplierId:"",itemId:"",quantity:1,unitCost:0}]);
  const updateComponent=(index,patch)=>set("components",form.components.map((c,i)=>i===index?{...c,...patch}:c));
  const chooseItem=(index,supplierId,itemId)=>{const supplier=suppliers.find(s=>s.id===supplierId);const item=supplier?.items?.find(i=>i.id===itemId);updateComponent(index,{supplierId,itemId,itemName:item?.name||"",supplierName:supplier?.name||"",quantity:1,unitCost:Number(item?.purchasePrice||0)})};
